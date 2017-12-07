@@ -28,7 +28,7 @@ demo     演示案例
         <dependency>
            <groupId>com.github.1991wangliang</groupId>
            <artifactId>sds-delivery</artifactId>
-           <version>1.2.0</version>
+           <version>1.2.1</version>
         </dependency>
         
         
@@ -36,7 +36,7 @@ demo     演示案例
         <dependency>
            <groupId>com.github.1991wangliang</groupId>
            <artifactId>sds-socket</artifactId>
-           <version>1.2.0</version>
+           <version>1.2.1</version>
         </dependency>
 ````
 
