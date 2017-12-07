@@ -28,7 +28,7 @@ demo     演示案例
         <dependency>
            <groupId>com.github.1991wangliang</groupId>
            <artifactId>sds-delivery</artifactId>
-           <version>1.1.0</version>
+           <version>1.2.0</version>
         </dependency>
         
         
@@ -36,7 +36,7 @@ demo     演示案例
         <dependency>
            <groupId>com.github.1991wangliang</groupId>
            <artifactId>sds-socket</artifactId>
-           <version>1.1.0</version>
+           <version>1.2.0</version>
         </dependency>
 ````
 
@@ -115,6 +115,17 @@ public class DeliveryServerSendEventServiceImpl implements DeliveryServerSendEve
         //发送分配的负载均衡信息给客户端
         SocketUtils.send(ctx.channel(),server.toString().getBytes());
     }
+    
+    @Override
+    public void onConnectionListener(ChannelHandlerContext ctx) {
+        //建立连接业务
+    }
+
+    @Override
+    public void onDisConnectionListener(ChannelHandlerContext ctx) {
+        //是否连接业务
+    }
+        
 }
 
 ````
@@ -127,4 +138,36 @@ public class DeliveryServerSendEventServiceImpl implements DeliveryServerSendEve
 
 然后在运行两个demo。
 
-demo配置请参看`application.properties`的参数说明
+demo配置请参看`application.properties`的参数说明.
+
+
+```
+# 名称不能修改
+spring.application.name = delivery
+
+server.port = 8090
+
+eureka.client.service-url.defaultZone=http://127.0.0.1:8761/eureka/
+
+#redis
+#redis主机地址
+spring.redis.host=127.0.0.1
+#redis主机端口
+spring.redis.port=6379
+#redis链接密码
+spring.redis.password=
+spring.redis.pool.maxActive=10
+spring.redis.pool.maxWait=-1
+spring.redis.pool.maxIdle=5
+spring.redis.pool.minIdle=0
+spring.redis.timeout=0
+
+
+# 分发服务端口
+delivery.port = 8899
+# 循环检查模块是否在线的间隔时间(分钟)
+delivery.check.time = 10
+
+```
+
+访问delivery模块后台地址:http://ip:port/index.html
