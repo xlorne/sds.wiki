@@ -123,7 +123,7 @@ public class DeliveryServerSendEventServiceImpl implements DeliveryServerSendEve
 
     @Override
     public void onDisConnectionListener(ChannelHandlerContext ctx) {
-        //是否连接业务
+        //断开连接业务
     }
         
 }
